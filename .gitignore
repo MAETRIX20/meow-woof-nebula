@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+out/
+output/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+backend/data/*.sqlite
+backend/data/*.sqlite-*

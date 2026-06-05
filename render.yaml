@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: meow-woof-nebula
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install && npx vite build
+    startCommand: npx tsx server.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NPM_CONFIG_REGISTRY
+        value: https://registry.npmmirror.com
+      - key: BACKEND_PROXY_TARGET
+        value: http://127.0.0.1:3100
+    healthCheckPath: /api/ping
